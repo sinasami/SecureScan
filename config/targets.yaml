@@ -1,0 +1,197 @@
+# SecureScan Target Configuration
+# WARNING: Only scan networks you have explicit permission to test
+
+targets:
+  # Single IP addresses
+  hosts:
+    - 127.0.0.1
+    # - 192.168.1.1
+    # - 10.0.0.1
+  
+  # Network ranges (CIDR notation)
+  networks:
+    # - 192.168.1.0/24
+    # - 10.0.0.0/24
+  
+  # Domain names
+  domains:
+    # - example.com
+    # - localhost
+
+# Scanning Configuration
+scan_config:
+  # Scan rate limiting (packets per second)
+  scan_rate: 100
+  
+  # Timeout settings (seconds)
+  timeout: 5
+  
+  # Retry attempts
+  retries: 2
+  
+  # Safe mode (slower but less intrusive)
+  safe_mode: true
+  
+  # Maximum concurrent hosts
+  max_concurrent: 10
+
+# Port Configuration
+ports:
+  # Common ports to scan
+  common:
+    - 21    # FTP
+    - 22    # SSH
+    - 23    # Telnet
+    - 25    # SMTP
+    - 53    # DNS
+    - 80    # HTTP
+    - 110   # POP3
+    - 143   # IMAP
+    - 443   # HTTPS
+    - 445   # SMB
+    - 3306  # MySQL
+    - 3389  # RDP
+    - 5432  # PostgreSQL
+    - 8080  # HTTP Proxy
+    - 8443  # HTTPS Alt
+  
+  # Extended port range
+  extended:
+    - 20    # FTP Data
+    - 69    # TFTP
+    - 88    # Kerberos
+    - 111   # RPC
+    - 123   # NTP
+    - 135   # MSRPC
+    - 139   # NetBIOS
+    - 161   # SNMP
+    - 162   # SNMP Trap
+    - 389   # LDAP
+    - 443   # HTTPS
+    - 636   # LDAPS
+    - 993   # IMAPS
+    - 995   # POP3S
+    - 1433  # MSSQL
+    - 1521  # Oracle
+    - 2049  # NFS
+    - 27017 # MongoDB
+    - 27018 # MongoDB
+    - 5000  # Flask
+    - 8000  # Django
+    - 8080  # Tomcat
+    - 8443  # HTTPS Alt
+    - 9000  # PHP-FPM
+    - 9200  # Elasticsearch
+    - 9300  # Elasticsearch
+  
+  # Full range (use with caution)
+  # range: "1-65535"
+
+# Service Detection
+service_detection:
+  # Enable banner grabbing
+  banner_grabbing: true
+  
+  # Enable version detection
+  version_detection: true
+  
+  # Enable OS detection
+  os_detection: false
+  
+  # Service probes timeout
+  probe_timeout: 3
+
+# Vulnerability Analysis
+vulnerability:
+  # CVE API endpoint
+  cve_api_url: "https://services.nvd.nist.gov/rest/json/cves/2.0"
+  
+  # API rate limit (requests per minute)
+  api_rate_limit: 10
+  
+  # Cache CVE results
+  cache_enabled: true
+  cache_duration: 86400  # 24 hours
+  
+  # Risk scoring weights
+  risk_weights:
+    cvss_critical: 10
+    cvss_high: 7
+    cvss_medium: 4
+    cvss_low: 1
+    exploit_available: 5
+    public_exploit: 3
+
+# Reporting
+reporting:
+  # Report formats
+  formats:
+    - pdf
+    - html
+    - json
+  
+  # Include sections
+  sections:
+    executive_summary: true
+    hosts_inventory: true
+    port_scan_results: true
+    service_detection: true
+    vulnerability_findings: true
+    attack_surface: true
+    risk_prioritization: true
+    remediation_recommendations: true
+  
+  # Company branding
+  company_name: "SecureScan Security Assessment"
+  company_logo: null
+  
+  # Report output directory
+  output_dir: "reports"
+
+# Database
+database:
+  # SQLite database path
+  path: "db/securescan.db"
+  
+  # Enable WAL mode for better concurrency
+  wal_mode: true
+  
+  # Connection timeout
+  timeout: 30
+
+# Logging
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # Log to file
+  file_logging: true
+  log_file: "logs/securescan.log"
+  
+  # Log to console
+  console_logging: true
+  
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Rotate logs
+  rotate_logs: true
+  max_log_size: 10485760  # 10MB
+  backup_count: 5
+
+# Dashboard
+dashboard:
+  # Enable web dashboard
+  enabled: true
+  
+  # Host and port
+  host: "127.0.0.1"
+  port: 8080
+  
+  # Auto-reload in development
+  reload: false
+  
+  # Authentication
+  auth_enabled: true
+  username: "admin"
+  password: "changeme"

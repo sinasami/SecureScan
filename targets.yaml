@@ -1,0 +1,73 @@
+# SecureScan Configuration
+# ⚠️  Only scan networks you are authorized to test.
+
+targets:
+  hosts:
+    - 127.0.0.1
+  networks: []
+    # - 192.168.1.0/24
+
+scan_config:
+  scan_rate: 100        # packets/second — keep low for safety
+  timeout: 3            # seconds per connection
+  retries: 1
+  safe_mode: true
+  max_concurrent: 50
+
+ports:
+  common:
+    - 21   # FTP
+    - 22   # SSH
+    - 23   # Telnet
+    - 25   # SMTP
+    - 53   # DNS
+    - 80   # HTTP
+    - 110  # POP3
+    - 143  # IMAP
+    - 443  # HTTPS
+    - 445  # SMB
+    - 465  # SMTPS
+    - 587  # SMTP-Sub
+    - 993  # IMAPS
+    - 995  # POP3S
+    - 1433 # MSSQL
+    - 3306 # MySQL
+    - 3389 # RDP
+    - 5432 # PostgreSQL
+    - 5900 # VNC
+    - 6379 # Redis
+    - 8080 # HTTP-Alt
+    - 8443 # HTTPS-Alt
+    - 9200 # Elasticsearch
+    - 27017 # MongoDB
+  udp:
+    - 53   # DNS
+    - 123  # NTP
+    - 161  # SNMP
+
+vulnerability:
+  api_rate_limit: 5     # NVD API requests/minute
+  cache_enabled: true
+  cache_duration: 86400  # 24 hours
+
+logging:
+  level: INFO
+  log_file: logs/securescan.log
+  console_logging: true
+  rotate_logs: true
+
+database:
+  path: db/securescan.db
+  wal_mode: true
+
+reporting:
+  output_dir: reports
+  company_name: SecureScan Security Assessment
+  formats:
+    - html
+    - json
+
+dashboard:
+  host: 0.0.0.0
+  port: 8080
+  debug: false
